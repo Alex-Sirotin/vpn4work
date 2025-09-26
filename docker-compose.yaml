@@ -1,0 +1,32 @@
+services:
+  vpn1:
+    build: ./vpn1
+    container_name: vpn1
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpn1:/vpn
+    env_file:
+      - .env
+    command: >
+      bash -c "openvpn --config /vpn/config.ovpn --auth-user-pass <(python3 /vpn/genpass.py VPN1)"
+    restart: unless-stopped
+
+  # vpn2:
+  #   build: ./vpn2
+  #   container_name: vpn2
+  #   cap_add:
+  #     - NET_ADMIN
+  #   devices:
+  #     - /dev/net/tun:/dev/net/tun
+  #   volumes:
+  #     - ./vpn2:/vpn
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - vpn1
+  #   command: >
+  #     bash -c "openvpn --config /vpn/config.ovpn --auth-user-pass <(python3 /vpn/genpass.py VPN2)"
+  #   restart: unless-stopped

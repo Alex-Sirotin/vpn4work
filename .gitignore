@@ -1,0 +1,4 @@
+vpn2/config.ovpn
+vpn1/config.ovpn
+vpn_routes.txt
+.env
